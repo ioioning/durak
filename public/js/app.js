@@ -290,6 +290,9 @@ function applyLang(lang) {
 // =====================
 // API
 // =====================
+const APP_CFG = window.APP_CONFIG || {};
+function apiBase() { return (APP_CFG.API_BASE || '').replace(/\/$/, ''); }
+function wsBase() { return (APP_CFG.WS_BASE || '').replace(/\/$/, ''); }
 function getSessionToken() { return sessionStorage.getItem('durak_token') || localStorage.getItem('durak_token') || ''; }
 function setSessionToken(token) {
   if (token) sessionStorage.setItem('durak_token', token);
@@ -299,7 +302,8 @@ async function api(path, options = {}) {
   const token = getSessionToken();
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
   if (token) headers['Authorization'] = `Bearer ${token}`;
-  const res = await fetch(path, {
+  const url = (path.startsWith('/') && apiBase()) ? apiBase() + path : path;
+  const res = await fetch(url, {
     headers,
     credentials: 'same-origin',
     ...options,
@@ -464,7 +468,9 @@ function connectWs() {
   if (state.ws && (state.ws.readyState === WebSocket.OPEN || state.ws.readyState === WebSocket.CONNECTING)) return;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   const token = getSessionToken();
-  const wsUrl = `${proto}//${location.host}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`;
+  const wsUrl = wsBase()
+    ? `${wsBase()}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`
+    : `${proto}//${location.host}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`;
   const ws = new WebSocket(wsUrl);
   state.ws = ws;
 
@@ -3564,6 +3570,11 @@ async function init() {
   bindEvents();
   setupDragAndDrop();
   initSfx({ getSettings: () => state.settings || {} });
+  // Telegram Mini App
+  try {
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+  } catch {}
   syncSoundButton();
   window.DurakHero?.init?.();
   // The 3D card is always the landing screen; the session is restored quietly.
