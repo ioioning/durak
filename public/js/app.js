@@ -416,7 +416,7 @@ function faceArtForCard(card) {
   // Source grid: rows = suits (clubs, hearts, spades, diamonds), cols = ranks (J, Q, K).
   const suitRow = { clubs: 0, hearts: 1, spades: 2, diamonds: 3 };
   const row = suitRow[card.suit] ?? 0;
-  return `/img/cards/court_${row * 3 + (rank - 11)}.jpg`;
+  return `./img/cards/court_${row * 3 + (rank - 11)}.jpg`;
 }
 
 function avatarInitial(name) {
