@@ -3,7 +3,7 @@
  * Frontend application
  */
 
-import { initSfx, play as sfxPlay, playSequence, toggleMuted, isMuted, onSettingsChanged, setMuted } from './sfx.js?v=74';
+import { initSfx, play as sfxPlay, playSequence, toggleMuted, isMuted, onSettingsChanged, setMuted } from './sfx.js?v=75';
 
 // =====================
 // State
