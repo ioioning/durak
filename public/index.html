@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дурак Онлайн — Ruby Edition</title>
+  <meta name="description" content="Премиальная онлайн-игра в дурака с друзьями, турнирами и рейтингом.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#E8E6E2">
+  <link rel="stylesheet" href="/css/styles.css?v=74">
+  <link rel="stylesheet" href="/css/ruby.css?v=74">
+  <link rel="stylesheet" href="/css/hero.css?v=74">
+  <link rel="stylesheet" href="/css/light.css?v=74">
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- Global menu pill -->
+    <button class="menu-pill" id="menu-pill" type="button" aria-expanded="false" aria-controls="liquid-menu" aria-label="Открыть меню">
+      <span class="menu-pill-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-pill-texts">
+        <span class="menu-pill-text" data-i18n="menu">МЕНЮ</span>
+        <span class="menu-pill-text menu-pill-text--open" data-i18n="close">ЗАКРЫТЬ</span>
+      </span>
+    </button>
+
+    <!-- Liquid menu -->
+    <div class="liquid-backdrop" id="liquid-backdrop" aria-hidden="true"></div>
+    <aside class="liquid-menu" id="liquid-menu" aria-hidden="true" aria-label="Главное меню">
+      <div class="liquid-menu-surface" aria-hidden="true"></div>
+      <div class="liquid-menu-inner">
+        <div class="lm-scroll">
+          <div class="lm-grid">
+            <section class="lm-left">
+              <div class="liquid-menu-head" id="liquid-menu-head"></div>
+              <div class="lm-intro">
+                <p class="lm-kicker"><span class="lm-kicker-dot" aria-hidden="true"></span><span id="lm-kicker-text">Durak Online · Ruby Edition</span></p>
+                <h2 class="lm-title" id="liquid-menu-title"></h2>
+                <p class="lm-desc" id="liquid-menu-desc"></p>
+              </div>
+              <nav class="liquid-menu-list" id="liquid-menu-list" aria-label="Разделы"></nav>
+            </section>
+            <aside class="lm-right" id="liquid-menu-widgets" aria-label="Быстрые действия"></aside>
+          </div>
+        </div>
+        <div class="lm-marquee" aria-hidden="true">
+          <div class="lm-marquee-track">
+            <div class="lm-marquee-group">
+              <span>Быстрый матч</span><i></i>
+              <span>24 · 36 · 52 карты</span><i></i>
+              <span>Подкидной и переводной</span><i></i>
+              <span>Турниры каждый вечер</span><i></i>
+              <span>Играйте с друзьями</span><i></i>
+              <span>Ruby Edition</span><i></i>
+            </div>
+            <div class="lm-marquee-group">
+              <span>Быстрый матч</span><i></i>
+              <span>24 · 36 · 52 карты</span><i></i>
+              <span>Подкидной и переводной</span><i></i>
+              <span>Турниры каждый вечер</span><i></i>
+              <span>Играйте с друзьями</span><i></i>
+              <span>Ruby Edition</span><i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- HERO: full-screen 3D card + scroll scene -->
+    <div id="hero-screen" class="hero-screen is-active">
+      <section class="hero-fold" id="hero-fold">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-tile hero-tile--1"></span>
+          <span class="hero-tile hero-tile--2"></span>
+          <span class="hero-tile hero-tile--3"></span>
+          <span class="hero-plus hero-plus--1"></span>
+          <span class="hero-plus hero-plus--2"></span>
+          <span class="hero-plus hero-plus--3"></span>
+          <span class="hero-plus hero-plus--4"></span>
+        </div>
+
+        <div class="hero-stage" id="hero-stage" tabindex="0" role="img" aria-label="3D карта. Потяните в сторону, чтобы вращать, или нажмите, чтобы перевернуть. Стрелки влево и вправо тоже вращают карту.">
+          <div class="card3d-scene" id="card3d-scene">
+            <div class="card3d-shadow" aria-hidden="true"></div>
+            <div class="card3d-float">
+              <div class="card3d" id="card3d">
+                <div class="card3d-edge edge-top" aria-hidden="true"></div>
+                <div class="card3d-edge edge-bottom" aria-hidden="true"></div>
+                <div class="card3d-edge edge-left" aria-hidden="true"></div>
+                <div class="card3d-edge edge-right" aria-hidden="true"></div>
+
+                <!-- FRONT -->
+                <div class="card3d-face card3d-front" id="card3d-front">
+                  <span class="card-frame" aria-hidden="true"></span>
+                  <div class="fc-corner fc-corner--tl">
+                    <span class="fc-rank" id="fc-rank-tl">A</span>
+                    <span class="fc-suit" id="fc-suit-tl">♠</span>
+                  </div>
+                  <div class="fc-center" id="fc-center"></div>
+                  <div class="fc-corner fc-corner--br">
+                    <span class="fc-rank" id="fc-rank-br">A</span>
+                    <span class="fc-suit" id="fc-suit-br">♠</span>
+                  </div>
+                </div>
+
+                <!-- BACK -->
+                <div class="card3d-face card3d-back" id="card3d-back"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-card-name" id="hero-card-name">ТУЗ ПИК</div>
+          </div>
+
+          <!-- Skin preview bar (shop try-on) -->
+          <div class="hero-preview-bar" id="hero-preview-bar" aria-hidden="true">
+            <div class="hero-preview-inner">
+              <button class="hero-preview-nav" id="preview-prev" type="button" aria-label="Предыдущий скин">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="hero-preview-center">
+                <div class="hero-preview-kicker" data-i18n="tryon_kicker">Примерка рубашки</div>
+                <div class="hero-preview-name" id="preview-skin-name">Классическая</div>
+                <div class="hero-preview-status" id="preview-skin-status"></div>
+              </div>
+              <button class="hero-preview-nav" id="preview-next" type="button" aria-label="Следующий скин">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="hero-preview-actions">
+              <button class="btn btn-primary btn-sm" id="preview-action-btn" type="button">Выбрать</button>
+              <button class="btn btn-ghost btn-sm hero-preview-close" id="preview-close-btn" type="button" data-i18n="back_to_shop">Назад в магазин</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+          <span class="hero-scroll-hint-line"></span>
+          <span class="hero-scroll-hint-text" data-i18n="scroll_down">Листайте вниз</span>
+        </div>
+      </section>
+
+      <!-- Interactive table scene (revealed on scroll) -->
+      <section class="table-scene" id="table-scene" aria-label="Игровая сцена">
+        <div class="table-scene-inner">
+          <div class="table-scene-head">
+            <p class="table-scene-kicker"><span class="lm-kicker-dot" aria-hidden="true"></span><span data-i18n="scene_kicker">Игровая вселенная</span></p>
+            <h2 class="table-scene-title" data-i18n-html="scene_title">Выберите свой<br>следующий ход.</h2>
+            <p class="table-scene-sub" data-i18n="scene_sub">Башня из карт, магазин и смена языка — рядом. Нажмите на подпись, чтобы перейти.</p>
+          </div>
+
+          <div class="scene-stage scene-stage--tower" id="scene-stage">
+            <div class="scene-tower-wrap" aria-hidden="true">
+              <div class="ch3-stage" id="ch3-stage">
+                <div class="ch3-scene" id="ch3-scene">
+                  <div class="ch3-floor" id="ch3-floor"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cigar near whiskey -->
+            <div class="scene-object scene-object--cigar" aria-hidden="true">
+              <div class="cigar-mount" id="cigar-mount"></div>
+            </div>
+
+            <!-- Whiskey near tower base -->
+            <div class="scene-object scene-object--whiskey" aria-hidden="true">
+              <div class="whiskey-mount" id="whiskey-mount"></div>
+            </div>
+
+            <!-- Language phone near whiskey -->
+            <div class="scene-phone-wrap" id="scene-phone-wrap" aria-label="Сменить язык">
+              <div class="scene-phone" id="scene-phone">
+                <div class="sp-shadow"></div>
+                <div class="sp-front">
+                  <div class="sp-screen">
+                    <div class="sp-island"></div>
+                    <div class="sp-title" data-i18n="sc_lang">Язык</div>
+                    <div class="sp-list" role="radiogroup" aria-label="Язык">
+                      <button type="button" role="radio" aria-checked="false" data-lang="ru" lang="ru">Русский</button>
+                      <button type="button" role="radio" aria-checked="false" data-lang="en" lang="en">English</button>
+                      <button type="button" role="radio" aria-checked="false" data-lang="uk" lang="uk">Українська</button>
+                      <button type="button" role="radio" aria-checked="false" data-lang="es" lang="es">Español</button>
+                      <button type="button" role="radio" aria-checked="false" data-lang="no" lang="no">Norsk</button>
+                    </div>
+                    <div class="sp-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Straight arrows (end as underline under label) -->
+            <svg class="scene-arrows" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="sceneArrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0.8 L8,4 L0,7.2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <!-- to play label (left) -->
+              <path class="scene-arrow-path" data-scene-arrow="mode" d="M470 290 L250 290 L250 262 L120 262" marker-end="url(#sceneArrowHead)"/>
+              <!-- to shop label (right) -->
+              <path class="scene-arrow-path" data-scene-arrow="accessories" d="M760 340 L940 340 L940 368 L1080 368" marker-end="url(#sceneArrowHead)"/>
+            </svg>
+
+            <!-- Labels / buttons -->
+            <button type="button" class="scene-callout scene-callout--mode" data-scene-action="mode" data-scene-target="mode" style="--scene-delay:0.55s">
+              <span class="scene-callout-kicker" data-i18n="sc_mode_k">01 / Игра</span>
+              <span class="scene-callout-label" data-i18n="sc_mode">Быстрая игра</span>
+            </button>
+            <button type="button" class="scene-callout scene-callout--shop" data-scene-action="accessories" data-scene-target="accessories" style="--scene-delay:0.78s">
+              <span class="scene-callout-kicker" data-i18n="sc_acc_k">02 / Магазин</span>
+              <span class="scene-callout-label" data-i18n="sc_acc">В магазин</span>
+            </button>
+
+
+            <div class="scene-lang-widget" id="scene-lang-widget" aria-hidden="true">
+              <div class="scene-lang-widget-title" data-i18n="choose_lang">Выберите язык</div>
+              <div class="scene-lang-options">
+                <button type="button" class="scene-lang-option" data-lang="en">English</button>
+                <button type="button" class="scene-lang-option" data-lang="ru">Русский</button>
+                <button type="button" class="scene-lang-option" data-lang="uk">Українська</button>
+                <button type="button" class="scene-lang-option" data-lang="no">Norsk</button>
+                <button type="button" class="scene-lang-option" data-lang="es">Español</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tutorial / Training section -->
+      <section class="tutorial-scene" id="tutorial-scene" aria-label="Правила">
+        <div class="tutorial-inner">
+          <div class="tutorial-sticky">
+            <h2 class="tutorial-mega" id="tutorial-mega">
+              <span class="tline"><span class="tline-inner" data-i18n="rules_line1">Правила</span></span>
+              <span class="tline"><span class="tline-inner" data-i18n="rules_line2">дурака.</span></span>
+            </h2>
+
+            <div class="tutorial-reveal" id="tutorial-reveal">
+              <p class="tutorial-body" data-i18n="rules_body">Каждому раздают по 6 карт, а нижняя карта колоды становится козырем — он бьёт любую карту другой масти. Атакующий кладёт карту, а защищающийся должен побить каждую старшей картой той же масти или козырем. Подкидывать можно карты того же достоинства, что уже лежат на столе. В переводном дураке защитник может перевести атаку, положив карту того же достоинства. Если отбился — карты уходят в отбой, если нет — забирает всё. Цель проста: избавиться от всех карт первым.</p>
+              <div class="tutorial-actions">
+                <button type="button" class="btn btn-primary tutorial-cta" id="btn-training-start" data-i18n="training_start">Тренировка</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen">
+      <div class="auth-shell">
+        <div class="auth-brand-panel">
+          <div class="brand-mark">
+            <div class="brand-mark-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 4h7l3 3v13H7V4Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 4v3h3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 12.5c0-1.1.9-2 2-2s2 .9 2 2c0 1.5-2 1.7-2 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="12" cy="17.2" r=".7" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="brand-name">Durak Online</span>
+          </div>
+          <p class="brand-eyebrow">Milk & Caramel Edition</p>
+          <h1 class="auth-hero-title">Тёплая атмосфера.<br>Настоящая игра.</h1>
+          <p class="auth-hero-text">Классический «Дурак» в современном премиальном оформлении. Играйте с друзьями, участвуйте в турнирах и поднимайтесь в рейтинге.</p>
+          <div class="auth-hero-cards" aria-hidden="true">
+            <div class="hero-card hero-card-1">
+              <span class="hero-card-rank">A</span>
+              <span class="hero-card-suit">♥</span>
+            </div>
+            <div class="hero-card hero-card-2">
+              <span class="hero-card-rank">7</span>
+              <span class="hero-card-suit">♣</span>
+            </div>
+            <div class="hero-card hero-card-3">
+              <span class="hero-card-rank">K</span>
+              <span class="hero-card-suit">♦</span>
+            </div>
+          </div>
+          <div class="auth-features">
+            <div class="auth-feature"><span class="dot"></span>Честная игра на сервере</div>
+            <div class="auth-feature"><span class="dot"></span>2–6 игроков за столом</div>
+            <div class="auth-feature"><span class="dot"></span>Турниры и рейтинг</div>
+          </div>
+        </div>
+
+        <div class="auth-form-panel">
+          <div class="auth-form-card">
+            <button class="auth-close" id="auth-close-btn" type="button" aria-label="Закрыть">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <div class="auth-sheet-head">
+              <span class="auth-sheet-mark" aria-hidden="true">♠</span>
+              <div>
+                <div class="auth-sheet-title">DURAK ONLINE</div>
+                <div class="auth-sheet-sub">Ruby Edition · вход в игру</div>
+              </div>
+            </div>
+            <div class="auth-tabs">
+              <button class="auth-tab active" data-auth-tab="login">Вход</button>
+              <button class="auth-tab" data-auth-tab="register">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+              <div class="field">
+                <label class="label" for="login-username">Имя игрока</label>
+                <input class="input" id="login-username" name="username" type="text" autocomplete="username" placeholder="Ваше имя" required>
+              </div>
+              <div class="field">
+                <label class="label" for="login-password">Пароль</label>
+                <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+              </div>
+              <div id="login-error" class="form-error" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-full" id="login-submit">Войти в игру</button>
+            </form>
+
+            <form id="register-form" class="auth-form" style="display:none">
+              <div class="field">
+                <label class="label" for="reg-username">Имя игрока</label>
+                <input class="input" id="reg-username" name="username" type="text" autocomplete="username" placeholder="Как вас называть" minlength="3" maxlength="20" required>
+                <div class="field-hint">3–20 символов, буквы, цифры, пробел, _ или -</div>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-password">Пароль</label>
+                <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" minlength="6" required>
+              </div>
+              <div class="field">
+                <label class="label" for="reg-password2">Повторите пароль</label>
+                <input class="input" id="reg-password2" name="password2" type="password" autocomplete="new-password" placeholder="Ещё раз" required>
+              </div>
+              <div id="register-error" class="form-error" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-full" id="register-submit">Создать аккаунт</button>
+            </form>
+
+            <p class="auth-note">Играя, вы соглашаетесь с хорошим тоном за столом.</p>
+
+            <div class="demo-test-block">
+              <div class="demo-test-title">Временный тест · 2 аккаунта</div>
+              <div class="demo-test-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="demo-login-1">Войти как Тест 1</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="demo-login-2">Войти как Тест 2</button>
+              </div>
+              <div class="demo-test-note">Откройте вторую вкладку/окно и войдите как «Тест 2», чтобы сыграть самим с собой. (Временная функция)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app" style="display:none">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark-icon small">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 4h7l3 3v13H7V4Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 4v3h3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M9.5 14.5c.5-1.8 2-2.5 2.5-2.5s2 .7 2.5 2.5c.3 1.2-.5 2.5-2.5 2.5s-2.8-1.3-2.5-2.5Z" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">Durak Online</span>
+            <span class="sidebar-brand-sub">milk & caramel</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Основная навигация">
+          <button class="nav-item active" data-screen="home">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V20h-5v-4.5h-6V20H4v-9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="nav-label">Главная</span>
+          </button>
+          <button class="nav-item" data-screen="friends">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15.5 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM8.5 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-2.8 2.2-5 5.5-5S14 17.2 14 20M13.5 20c0-2 1.6-3.5 4-3.5s3.5 1.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Друзья</span>
+            <span class="nav-badge" id="friends-badge" style="display:none">0</span>
+          </button>
+          <button class="nav-item" data-screen="tournaments">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.6"/><path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v1A3.5 3.5 0 0 0 6.5 12M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1A3.5 3.5 0 0 1 17.5 12M12 12v4M8 20h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Турниры</span>
+          </button>
+          <button class="nav-item" data-screen="shop">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 8V6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5V8" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 8h17l-1 12H4.5l-1-12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11a3 3 0 1 0 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Магазин</span>
+          </button>
+          <button class="nav-item" data-screen="profile">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM4 20c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Профиль</span>
+          </button>
+          <button class="nav-item" data-screen="settings">
+            <span class="nav-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.6"/><path d="M18.5 12a6.5 6.5 0 0 0-.1-1l2-1.5-1.8-3.1-2.3.8a6.8 6.8 0 0 0-1.7-1l-.3-2.4h-3.6l-.3 2.4c-.6.2-1.2.6-1.7 1l-2.3-.8L4.6 9.5 6.6 11a6.5 6.5 0 0 0 0 2l-2 1.5 1.8 3.1 2.3-.8c.5.4 1.1.8 1.7 1l.3 2.4h3.6l.3-2.4c.6-.2 1.2-.6 1.7-1l2.3.8 1.8-3.1-2-1.5c.1-.3.1-.7.1-1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+            <span class="nav-label">Настройки</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-user" id="sidebar-user">
+          <div class="avatar-circle small" id="sidebar-avatar"></div>
+          <div class="sidebar-user-meta">
+            <div class="sidebar-user-name" id="sidebar-username">Игрок</div>
+            <div class="sidebar-user-sub" id="sidebar-rating">Рейтинг: 1000</div>
+          </div>
+          <button class="icon-btn" id="btn-logout" title="Выйти" aria-label="Выйти">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Меню">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <div>
+              <h2 class="topbar-title" id="topbar-title">Главная</h2>
+              <p class="topbar-subtitle" id="topbar-subtitle">Добро пожаловать за стол</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <div class="balance-pill" title="Монеты">
+              <span class="balance-icon">◈</span>
+              <span id="topbar-coins">0</span>
+            </div>
+            <button class="icon-btn notification-btn" id="btn-notifications" aria-label="Уведомления">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4a4 4 0 0 0-4 4v2.5c0 .8-.3 1.5-.8 2.1L6 14h12l-1.2-1.4c-.5-.6-.8-1.3-.8-2.1V8a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 17a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="notif-dot" id="notif-dot" style="display:none"></span>
+            </button>
+            <div class="topbar-avatar avatar-circle small" id="topbar-avatar"></div>
+          </div>
+        </header>
+
+        <main class="screens">
+
+          <!-- HOME -->
+          <section class="screen active" id="screen-home">
+            <div class="home-layout">
+              <div class="home-main">
+                <div class="welcome-card panel">
+                  <div class="welcome-card-text">
+                    <p class="eyebrow" data-i18n="welcome_eyebrow">Добро пожаловать</p>
+                    <h3 class="welcome-title"><span data-i18n="welcome_title">Готовы к партии,</span> <span id="home-username" class="text-caramel">игрок</span>?</h3>
+                    <p class="welcome-sub" data-i18n="welcome_sub">Выберите режим, соберите стол и наслаждайтесь красивой игрой в классического «Дурака».</p>
+                    <div class="welcome-actions">
+                      <button class="btn btn-primary" id="btn-quick-match" data-i18n="quick_match">Быстрая игра</button>
+                      <button class="btn btn-secondary" id="btn-create-room" data-i18n="create_room">Создать комнату</button>
+                      <button class="btn btn-ghost" id="btn-join-room" data-i18n="join_room">Войти по коду</button>
+                    </div>
+                  </div>
+                  <div class="welcome-card-visual" aria-hidden="true">
+                    <div class="table-preview">
+                      <div class="table-preview-felt">
+                        <div class="preview-card p1">A<span>♥</span></div>
+                        <div class="preview-card p2">9<span>♠</span></div>
+                        <div class="preview-card p3">K<span>♦</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stats-grid">
+                  <div class="stat-card panel">
+                    <div class="stat-label">Рейтинг</div>
+                    <div class="stat-value" id="home-rating">1000</div>
+                    <div class="stat-meta" id="home-rank">Глобальный ранг</div>
+                  </div>
+                  <div class="stat-card panel">
+                    <div class="stat-label">Уровень</div>
+                    <div class="stat-value" id="home-level">1</div>
+                    <div class="stat-meta" id="home-xp">0 XP</div>
+                  </div>
+                  <div class="stat-card panel">
+                    <div class="stat-label">Победы</div>
+                    <div class="stat-value" id="home-wins">0</div>
+                    <div class="stat-meta" id="home-winrate">0% побед</div>
+                  </div>
+                  <div class="stat-card panel">
+                    <div class="stat-label">Монеты</div>
+                    <div class="stat-value" id="home-coins">0</div>
+                    <div class="stat-meta">Для косметики</div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">Открытые комнаты</h3>
+                      <p class="panel-sub">Присоединяйтесь к игре или создайте свою</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" id="btn-refresh-rooms">Обновить</button>
+                  </div>
+                  <div id="rooms-list" class="rooms-list">
+                    <div class="empty-state small">Загрузка комнат...</div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">Последние матчи</h3>
+                      <p class="panel-sub">Ваша недавняя история игр</p>
+                    </div>
+                  </div>
+                  <div id="home-recent-matches" class="match-list">
+                    <div class="empty-state small">Пока нет сыгранных матчей.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="home-side">
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">Турниры</h3>
+                      <p class="panel-sub">Ближайшие события</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" data-goto="tournaments">Все</button>
+                  </div>
+                  <div id="home-tournaments" class="tournament-mini-list">
+                    <div class="empty-state small">Нет активных турниров.</div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">Друзья</h3>
+                      <p class="panel-sub">Кто сейчас онлайн</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" data-goto="friends">Открыть</button>
+                  </div>
+                  <div id="home-friends" class="friends-mini-list">
+                    <div class="empty-state small">Добавьте друзей, чтобы играть вместе.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FRIENDS -->
+          <section class="screen" id="screen-friends">
+            <div class="section-grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Мои друзья</h3>
+                    <p class="panel-sub">Приглашайте друзей за стол и следите кто онлайн</p>
+                  </div>
+                </div>
+                <div class="friends-search-row">
+                  <input class="input" id="friend-search-input" placeholder="Имя или ID игрока (например D123456)">
+                  <button class="btn btn-primary" id="btn-add-friend">Добавить</button>
+                </div>
+                <div id="friend-feedback" class="form-feedback"></div>
+                <div id="friends-list" class="friends-list">
+                  <div class="empty-state small">У вас пока нет друзей.</div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Заявки</h3>
+                    <p class="panel-sub">Входящие и исходящие запросы</p>
+                  </div>
+                </div>
+                <div class="subsection-title">Входящие</div>
+                <div id="friend-requests-in" class="requests-list">
+                  <div class="empty-state small">Нет входящих заявок.</div>
+                </div>
+                <div class="subsection-title mt-20">Исходящие</div>
+                <div id="friend-requests-out" class="requests-list">
+                  <div class="empty-state small">Нет исходящих заявок.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TOURNAMENTS -->
+          <section class="screen" id="screen-tournaments">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Турниры</h3>
+                  <p class="panel-sub">Участвуйте, соревнуйтесь и получайте награды</p>
+                </div>
+                <div class="segmented" id="tournament-filter">
+                  <button class="segmented-btn active" data-tfilter="all">Все</button>
+                  <button class="segmented-btn" data-tfilter="upcoming">Скоро</button>
+                  <button class="segmented-btn" data-tfilter="active">Активные</button>
+                  <button class="segmented-btn" data-tfilter="completed">Завершённые</button>
+                </div>
+              </div>
+              <div id="tournaments-list" class="tournaments-grid">
+                <div class="empty-state small">Загрузка турниров...</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SHOP -->
+          <section class="screen" id="screen-shop">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Магазин</h3>
+                  <p class="panel-sub">Косметика для профиля и стола. Покупки не дают игровых преимуществ.</p>
+                </div>
+                <div class="balance-pill large">
+                  <span class="balance-icon">◈</span>
+                  <span id="shop-coins">0</span>
+                </div>
+              </div>
+              <div class="shop-tabs" id="shop-tabs">
+                <button class="shop-tab active" data-shop-cat="avatar">Аватары</button>
+                <button class="shop-tab" data-shop-cat="frame">Рамки</button>
+                <button class="shop-tab" data-shop-cat="table">Столы</button>
+                <button class="shop-tab" data-shop-cat="card_back">Рубашки</button>
+              </div>
+              <div id="shop-grid" class="shop-grid">
+                <div class="empty-state small">Загрузка магазина...</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFILE -->
+          <section class="screen" id="screen-profile">
+            <div class="profile-layout">
+              <div class="panel profile-card">
+                <div class="profile-hero">
+                  <div class="profile-avatar-wrap">
+                    <div class="avatar-circle large" id="profile-avatar"></div>
+                    <label class="avatar-upload-btn" title="Загрузить аватар">
+                      <input type="file" id="avatar-file-input" accept="image/png,image/jpeg,image/webp" hidden>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0 4 4m-4-4-4 4M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </label>
+                  </div>
+                  <div class="profile-hero-info">
+                    <div class="eyebrow">Профиль игрока</div>
+                    <h3 class="profile-name" id="profile-username">Игрок</h3>
+                    <div class="profile-id" id="profile-player-id">ID: —</div>
+                    <div class="profile-badges">
+                      <span class="pill" id="profile-level-pill">Уровень 1</span>
+                      <span class="pill pill-turquoise" id="profile-rating-pill">Рейтинг 1000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="profile-stats">
+                  <div class="profile-stat"><span class="profile-stat-value" id="profile-games">0</span><span class="profile-stat-label">Матчей</span></div>
+                  <div class="profile-stat"><span class="profile-stat-value" id="profile-wins">0</span><span class="profile-stat-label">Побед</span></div>
+                  <div class="profile-stat"><span class="profile-stat-value" id="profile-losses">0</span><span class="profile-stat-label">Поражений</span></div>
+                  <div class="profile-stat"><span class="profile-stat-value" id="profile-winrate">0%</span><span class="profile-stat-label">Винрейт</span></div>
+                </div>
+
+                <div class="profile-edit">
+                  <h4 class="subsection-title">Редактировать профиль</h4>
+                  <div class="field">
+                    <label class="label" for="profile-edit-username">Имя</label>
+                    <input class="input" id="profile-edit-username" maxlength="20">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="profile-edit-bio">О себе</label>
+                    <textarea class="input textarea" id="profile-edit-bio" maxlength="160" rows="3" placeholder="Пара слов о вашем стиле игры..."></textarea>
+                  </div>
+                  <div id="profile-feedback" class="form-feedback"></div>
+                  <button class="btn btn-primary" id="btn-save-profile">Сохранить изменения</button>
+                </div>
+              </div>
+
+              <div class="profile-side">
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">Достижения</h3>
+                      <p class="panel-sub">Ваши milestones</p>
+                    </div>
+                  </div>
+                  <div id="profile-achievements" class="achievements-list"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3 class="panel-title">История матчей</h3>
+                      <p class="panel-sub">Последние игры</p>
+                    </div>
+                  </div>
+                  <div id="profile-history" class="match-list compact"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="screen" id="screen-settings">
+            <div class="settings-layout">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 class="panel-title">Настройки</h3>
+                    <p class="panel-sub">Персонализируйте игру под себя</p>
+                  </div>
+                </div>
+                <div class="settings-grid">
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Громкость звуков</div>
+                      <div class="setting-desc">Эффекты карт и действий</div>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="setting-sound" min="0" max="100" value="70" class="range">
+                      <span class="range-value" id="setting-sound-val">70</span>
+                    </div>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Громкость музыки</div>
+                      <div class="setting-desc">Фоновая атмосфера</div>
+                    </div>
+                    <div class="setting-control">
+                      <input type="range" id="setting-music" min="0" max="100" value="40" class="range">
+                      <span class="range-value" id="setting-music-val">40</span>
+                    </div>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Анимации</div>
+                      <div class="setting-desc">Плавные движения карт</div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" id="setting-animations" checked><span class="toggle-slider"></span></label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Язык</div>
+                      <div class="setting-desc">Язык интерфейса</div>
+                    </div>
+                    <select class="input input-sm" id="setting-language">
+                      <option value="ru">Русский</option>
+                      <option value="en">English</option>
+                      <option value="uk">Українська</option>
+                      <option value="no">Norsk</option>
+                      <option value="es">Español</option>
+                    </select>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Уведомления о друзьях</div>
+                      <div class="setting-desc">Заявки и принятия</div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" id="setting-notify-friends" checked><span class="toggle-slider"></span></label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Уведомления о приглашениях</div>
+                      <div class="setting-desc">Приглашения в игру</div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" id="setting-notify-invites" checked><span class="toggle-slider"></span></label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Уведомления о турнирах</div>
+                      <div class="setting-desc">Начало и результаты</div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" id="setting-notify-tournaments" checked><span class="toggle-slider"></span></label>
+                  </div>
+                  <div class="setting-item">
+                    <div class="setting-info">
+                      <div class="setting-label">Тема стола</div>
+                      <div class="setting-desc">Внешний вид игрового стола</div>
+                    </div>
+                    <select class="input input-sm" id="setting-table-theme">
+                      <option value="classic">Молочная классика</option>
+                      <option value="caramel">Карамель</option>
+                      <option value="turquoise">Бирюза</option>
+                      <option value="rose">Розовый вечер</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="settings-feedback" class="form-feedback"></div>
+                <div class="settings-actions">
+                  <button class="btn btn-primary" id="btn-save-settings">Сохранить настройки</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="game-screen" style="display:none">
+      <div class="game-topbar">
+        <div class="game-topbar-left">
+          <button class="btn btn-ghost btn-sm" id="btn-leave-game">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Выйти</span>
+          </button>
+          <div class="game-room-info">
+            <span class="game-room-label">Комната</span>
+            <span class="game-room-code" id="game-room-code">—</span>
+          </div>
+        </div>
+        <div class="game-topbar-center">
+          <div class="game-mode-badge" id="game-mode-badge">Подкидной</div>
+          <div class="game-status-text" id="game-status-text">Ожидание</div>
+        </div>
+        <div class="game-topbar-right">
+          <button class="icon-btn" id="btn-game-sound" title="Звук">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h3l4 4V5L7 9H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-table-wrap">
+          <div class="game-table" id="game-table">
+            <div class="table-felt" id="table-felt">
+              <div class="felt-texture"></div>
+              <div class="liquid-glow"></div>
+              <div class="table-inscription" id="table-inscription">
+                <svg viewBox="0 0 600 250" class="inscription-svg" aria-hidden="true">
+                  <defs>
+                    <path id="inscription-arc" d="M 45 215 A 290 290 0 0 1 555 215" />
+                    <linearGradient id="inscription-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8A6A3A" />
+                      <stop offset="20%" stop-color="#E8D39A" />
+                      <stop offset="45%" stop-color="#D4B06A" />
+                      <stop offset="70%" stop-color="#F2E3A8" />
+                      <stop offset="100%" stop-color="#9A7440" />
+                    </linearGradient>
+                  </defs>
+                  <text class="inscription-text">
+                    <textPath href="#inscription-arc" startOffset="50%" text-anchor="middle" id="inscription-text-path">ПОДКИДНОЙ ДУРАК</textPath>
+                  </text>
+                </svg>
+                <div class="inscription-sub" id="inscription-sub">♠ ♥ ♣ ♦</div>
+              </div>
+              <!-- Opponents -->
+              <div class="opponents-area" id="opponents-area"></div>
+
+              <!-- Center table area -->
+              <div class="table-center">
+                <div class="deck-area" id="deck-area">
+                  <div class="deck-stack" id="deck-stack">
+                    <div class="trump-card" id="trump-card-visual"></div>
+                    <div class="deck-card-back" id="deck-visual"></div>
+                  </div>
+                  <div class="deck-info">
+                    <div class="deck-count" id="deck-count">0</div>
+                    <div class="deck-label">карт в колоде</div>
+                    <div class="trump-indicator" id="trump-indicator">
+                      <span class="trump-indicator-label">Козырь:</span>
+                      <span class="trump-indicator-suit" id="trump-indicator-suit">—</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-play-area" id="table-play-area">
+                  <!-- attack/defend pairs rendered here -->
+                </div>
+
+                <div class="discard-area" id="discard-area">
+                  <div class="discard-stack" id="discard-stack">
+                    <div class="discard-card" id="discard-visual"></div>
+                  </div>
+                  <div class="discard-label">Бито: <span id="discard-count">0</span></div>
+                </div>
+              </div>
+
+              <!-- Player hand area (inside felt bottom) -->
+              <div class="table-bottom">
+                <div class="player-status-bar" id="player-status-bar">
+                  <div class="turn-indicator" id="turn-indicator">Ожидание...</div>
+                  <div class="table-actions" id="table-actions">
+                    <button class="btn btn-primary btn-sm" id="btn-action-primary" style="display:none">Бито</button>
+                    <button class="btn btn-secondary btn-sm" id="btn-action-secondary" style="display:none">Взять</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hand-area">
+            <div class="hand-label">
+              <span id="hand-player-name">Ваши карты</span>
+              <span class="hand-hint" id="hand-hint"></span>
+            </div>
+            <div class="hand-cards" id="hand-cards">
+              <!-- cards rendered here -->
+            </div>
+          </div>
+        </div>
+
+        <aside class="game-side-panel">
+          <div class="game-side-card">
+            <div class="game-side-title">Игроки</div>
+            <div id="game-players-list" class="game-players-list"></div>
+          </div>
+          <div class="game-side-card">
+            <div class="game-side-title">Информация</div>
+            <div class="game-info-rows">
+              <div class="game-info-row"><span>Режим</span><span id="info-mode">—</span></div>
+              <div class="game-info-row"><span>Колода</span><span id="info-deck">—</span></div>
+              <div class="game-info-row"><span>Козырь</span><span id="info-trump">—</span></div>
+              <div class="game-info-row"><span>Игроков</span><span id="info-players">—</span></div>
+            </div>
+          </div>
+          <div class="game-side-card game-log-card">
+            <div class="game-side-title">Ход игры</div>
+            <div id="game-log" class="game-log"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Lobby / Room Modal -->
+    <div class="modal-overlay" id="room-modal" style="display:none">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="room-modal-title">Комната</h3>
+            <p class="modal-sub" id="room-modal-sub">Ожидание игроков</p>
+          </div>
+          <button class="icon-btn" id="room-modal-close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="room-code-display">
+            <span class="room-code-label">Код комнаты</span>
+            <span class="room-code-value" id="room-code-display">—</span>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-room-code">Копировать</button>
+          </div>
+          <div class="room-settings-summary" id="room-settings-summary"></div>
+          <div class="room-players-waiting" id="room-players-waiting"></div>
+          <div id="room-modal-feedback" class="form-feedback"></div>
+        </div>
+        <div class="modal-footer" id="room-modal-footer">
+          <button class="btn btn-secondary" id="btn-room-leave">Покинуть</button>
+          <button class="btn btn-primary" id="btn-room-ready">Готов</button>
+          <button class="btn btn-primary" id="btn-room-start" style="display:none">Начать игру</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div class="modal-overlay" id="create-room-modal" style="display:none">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Создать комнату</h3>
+            <p class="modal-sub">Настройте правила игры</p>
+          </div>
+          <button class="icon-btn" id="create-room-close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label">Режим игры</label>
+            <div class="option-cards" id="create-mode-options">
+              <label class="option-card selected"><input type="radio" name="create-mode" value="podkidnoy" checked><span class="option-card-title">Подкидной</span><span class="option-card-desc">Классический режим</span></label>
+              <label class="option-card"><input type="radio" name="create-mode" value="perevodnoy"><span class="option-card-title">Переводной</span><span class="option-card-desc">Можно переводить атаку</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Колода</label>
+            <div class="segmented segmented-full" id="create-deck-options">
+              <label class="segmented-btn active"><input type="radio" name="create-deck" value="24">24</label>
+              <label class="segmented-btn"><input type="radio" name="create-deck" value="36" checked>36</label>
+              <label class="segmented-btn"><input type="radio" name="create-deck" value="52">52</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Количество игроков</label>
+            <div class="segmented segmented-full" id="create-players-options">
+              <label class="segmented-btn"><input type="radio" name="create-players" value="2">2</label>
+              <label class="segmented-btn"><input type="radio" name="create-players" value="3">3</label>
+              <label class="segmented-btn active"><input type="radio" name="create-players" value="4" checked>4</label>
+              <label class="segmented-btn"><input type="radio" name="create-players" value="5">5</label>
+              <label class="segmented-btn"><input type="radio" name="create-players" value="6">6</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="toggle-row"><span>Приватная комната</span><label class="toggle"><input type="checkbox" id="create-private"><span class="toggle-slider"></span></label></label>
+          </div>
+          <div id="create-room-feedback" class="form-feedback"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="create-room-cancel">Отмена</button>
+          <button class="btn btn-primary" id="create-room-submit">Создать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Join Room Modal -->
+    <div class="modal-overlay" id="join-room-modal" style="display:none">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Войти по коду</h3>
+            <p class="modal-sub">Введите код комнаты от друга</p>
+          </div>
+          <button class="icon-btn" id="join-room-close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label" for="join-room-code">Код комнаты</label>
+            <input class="input input-code" id="join-room-code" placeholder="НАПРИМЕР: A7K2Q" maxlength="8" autocomplete="off">
+          </div>
+          <div id="join-room-feedback" class="form-feedback"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="join-room-cancel">Отмена</button>
+          <button class="btn btn-primary" id="join-room-submit">Войти</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Match Modal -->
+    <div class="modal-overlay" id="quick-match-modal" style="display:none">
+      <div class="modal modal-sm">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Быстрая игра</h3>
+            <p class="modal-sub">Подберём соперников автоматически</p>
+          </div>
+          <button class="icon-btn" id="quick-match-close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="label">Режим</label>
+            <select class="input" id="qm-mode">
+              <option value="podkidnoy">Подкидной</option>
+              <option value="perevodnoy">Переводной</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Колода</label>
+            <select class="input" id="qm-deck">
+              <option value="24">24 карты</option>
+              <option value="36" selected>36 карт</option>
+              <option value="52">52 карты</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Игроков</label>
+            <select class="input" id="qm-players">
+              <option value="2" selected>2 игрока</option>
+              <option value="3">3 игрока</option>
+              <option value="4">4 игрока</option>
+            </select>
+          </div>
+          <div id="quick-match-status" class="qm-status" style="display:none">
+            <div class="qm-spinner"></div>
+            <div class="qm-status-text">Ищем соперников...</div>
+          </div>
+          <div id="quick-match-feedback" class="form-feedback"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="quick-match-cancel">Отмена</button>
+          <button class="btn btn-primary" id="quick-match-submit">Найти игру</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Result Modal -->
+    <div class="modal-overlay" id="result-modal" style="display:none">
+      <div class="modal modal-sm result-modal">
+        <div class="modal-body result-modal-body">
+          <div class="result-icon" id="result-icon">🏆</div>
+          <h3 class="result-title" id="result-title">Победа!</h3>
+          <p class="result-text" id="result-text">Вы отлично сыграли.</p>
+          <div class="result-stats" id="result-stats"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="result-close">В меню</button>
+          <button class="btn btn-primary" id="result-again">Играть ещё</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications panel -->
+    <div class="notif-panel" id="notif-panel" style="display:none">
+      <div class="notif-panel-header">
+        <span class="notif-panel-title">Уведомления</span>
+        <button class="btn btn-ghost btn-sm" id="btn-read-all-notifs">Прочитать все</button>
+      </div>
+      <div class="notif-panel-list" id="notif-panel-list">
+        <div class="empty-state small">Нет уведомлений.</div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/js/whiskey.js?v=74"></script>
+  <script src="/js/cigar.js?v=74"></script>
+  <script type="module" src="/js/hero.js?v=74"></script>
+  <script type="module" src="/js/app.js?v=74"></script>
+</body>
+</html>
